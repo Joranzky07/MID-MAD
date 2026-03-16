@@ -16,8 +16,9 @@ const menuItems = [
   { icon: 'id-card-outline' as const, label: 'Digital Student ID', route: '/digital-id', color: '#2563EB' },
   { icon: 'document-text-outline' as const, label: 'Pre Registration', route: '/pre-registration', color: '#D97706' },
   { icon: 'notifications-outline' as const, label: 'Notifications', route: '/notifications', color: '#7C3AED' },
-  { icon: 'settings-outline' as const, label: 'Settings', route: null, color: Colors.textSecondary },
-  { icon: 'help-circle-outline' as const, label: 'Help & Support', route: null, color: Colors.textSecondary },
+  // Sekarang sudah ada route-nya
+  { icon: 'settings-outline' as const, label: 'Settings', route: '/settings', color: Colors.textSecondary },
+  { icon: 'help-circle-outline' as const, label: 'Help & Support', route: '/help-support', color: Colors.textSecondary },
 ];
 
 export default function ProfileScreen() {
@@ -76,10 +77,15 @@ export default function ProfileScreen() {
           ))}
         </View>
 
-        {/* Logout */}
-        <TouchableOpacity style={styles.logoutBtn} activeOpacity={0.7}>
-          <Ionicons name="log-out-outline" size={20} color={Colors.danger} />
-          <Text style={styles.logoutText}>Sign Out</Text>
+        {/* Logout - Sekarang menggunakan router.replace ke halaman login */}
+       {/* Logout Button */}
+       <TouchableOpacity 
+       style={styles.logoutBtn} 
+       activeOpacity={0.7}
+       onPress={() => router.replace('/login')} // '/' akan mengarah ke app/index.tsx (halaman Login)
+>
+        <Ionicons name="log-out-outline" size={20} color={Colors.danger} />
+        <Text style={styles.logoutText}>Sign Out</Text>
         </TouchableOpacity>
 
         <View style={{ height: 40 }} />
@@ -89,128 +95,56 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-    backgroundColor: Colors.background,
-  },
-  container: {
-    flex: 1,
-  },
+  safe: { flex: 1, backgroundColor: Colors.background },
+  container: { flex: 1 },
   profileHeader: {
     alignItems: 'center',
     paddingTop: Spacing.xxxl,
     paddingBottom: Spacing.xxl,
     backgroundColor: Colors.white,
   },
-  avatarContainer: {
-    marginBottom: Spacing.lg,
-  },
+  avatarContainer: { marginBottom: Spacing.lg },
   avatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 80, height: 80, borderRadius: 40,
     backgroundColor: Colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: 'center', justifyContent: 'center',
     ...Shadows.cardHeavy,
   },
-  avatarText: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: Colors.white,
-  },
-  name: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.textPrimary,
-    marginBottom: 2,
-  },
-  studentId: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: Colors.primaryLight,
-    marginBottom: Spacing.sm,
-  },
-  faculty: {
-    fontSize: 14,
-    color: Colors.textSecondary,
-  },
-  major: {
-    fontSize: 14,
-    color: Colors.textTertiary,
-  },
+  avatarText: { fontSize: 28, fontWeight: '700', color: Colors.white },
+  name: { fontSize: 22, fontWeight: '700', color: Colors.textPrimary, marginBottom: 2 },
+  studentId: { fontSize: 15, fontWeight: '600', color: Colors.primaryLight, marginBottom: Spacing.sm },
+  faculty: { fontSize: 14, color: Colors.textSecondary },
+  major: { fontSize: 14, color: Colors.textTertiary },
   statsRow: {
-    flexDirection: 'row',
-    backgroundColor: Colors.white,
-    marginHorizontal: Spacing.xxl,
-    marginTop: Spacing.lg,
-    borderRadius: BorderRadius.xl,
-    padding: Spacing.xl,
+    flexDirection: 'row', backgroundColor: Colors.white,
+    marginHorizontal: Spacing.xxl, marginTop: Spacing.lg,
+    borderRadius: BorderRadius.xl, padding: Spacing.xl,
     ...Shadows.card,
   },
-  statItem: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  statValue: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.primary,
-    marginBottom: 2,
-  },
-  statLabel: {
-    fontSize: 12,
-    color: Colors.textTertiary,
-    fontWeight: '500',
-  },
-  statDivider: {
-    width: 1,
-    backgroundColor: Colors.border,
-  },
+  statItem: { flex: 1, alignItems: 'center' },
+  statValue: { fontSize: 22, fontWeight: '700', color: Colors.primary, marginBottom: 2 },
+  statLabel: { fontSize: 12, color: Colors.textTertiary, fontWeight: '500' },
+  statDivider: { width: 1, backgroundColor: Colors.border },
   menuSection: {
-    marginTop: Spacing.xxl,
-    marginHorizontal: Spacing.xxl,
-    backgroundColor: Colors.white,
-    borderRadius: BorderRadius.xl,
-    overflow: 'hidden',
-    ...Shadows.card,
+    marginTop: Spacing.xxl, marginHorizontal: Spacing.xxl,
+    backgroundColor: Colors.white, borderRadius: BorderRadius.xl,
+    overflow: 'hidden', ...Shadows.card,
   },
   menuItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.inputBg,
+    flexDirection: 'row', alignItems: 'center',
+    paddingHorizontal: Spacing.lg, paddingVertical: Spacing.lg,
+    borderBottomWidth: 1, borderBottomColor: Colors.inputBg,
   },
   menuIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: BorderRadius.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: Spacing.md,
+    width: 40, height: 40, borderRadius: BorderRadius.md,
+    alignItems: 'center', justifyContent: 'center', marginRight: Spacing.md,
   },
-  menuLabel: {
-    flex: 1,
-    fontSize: 15,
-    fontWeight: '500',
-    color: Colors.textPrimary,
-  },
+  menuLabel: { flex: 1, fontSize: 15, fontWeight: '500', color: Colors.textPrimary },
   logoutBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: Spacing.xxl,
-    marginTop: Spacing.xxl,
-    paddingVertical: Spacing.lg,
-    borderRadius: BorderRadius.lg,
-    backgroundColor: Colors.dangerLight,
-    gap: Spacing.sm,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    marginHorizontal: Spacing.xxl, marginTop: Spacing.xxl,
+    paddingVertical: Spacing.lg, borderRadius: BorderRadius.lg,
+    backgroundColor: Colors.dangerLight, gap: Spacing.sm,
   },
-  logoutText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: Colors.danger,
-  },
+  logoutText: { fontSize: 15, fontWeight: '600', color: Colors.danger },
 });

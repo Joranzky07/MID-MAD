@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router'; // Tambahan: untuk navigasi antar halaman
 import React from 'react';
 import {
   SafeAreaView,
@@ -5,21 +6,24 @@ import {
   StatusBar,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import CourseCard from '../../components/ui/CourseCard';
 import { Colors, Spacing } from '../../constants/theme';
 
 const coursesData = [
-{ name: 'Data Structures & Algorithms', code: 'CS201', credits: 3, lecturer: 'Green Sandag', color: '#2563EB' },
-{ name: 'Object Oriented Programming', code: 'CS202', credits: 3, lecturer: 'Green Mandias', color: '#7C3AED' },
-{ name: 'Database Systems', code: 'CS301', credits: 3, lecturer: 'George Tangka', color: '#059669' },
-{ name: 'Computer Networks', code: 'CS303', credits: 3, lecturer: 'Raissa Camilla', color: '#DC2626' },
-{ name: 'Software Engineering', code: 'CS304', credits: 3, lecturer: 'Green Sandag', color: '#0891B2' },
-{ name: 'Calculus II', code: 'MA201', credits: 3, lecturer: 'George Tangka', color: '#D97706' },
-{ name: 'English for IT', code: 'EN201', credits: 2, lecturer: 'Raissa Camilla', color: '#6D28D9' },
+  { name: 'Data Structures & Algorithms', code: 'CS201', credits: 3, lecturer: 'Green Sandag', color: '#2563EB' },
+  { name: 'Object Oriented Programming', code: 'CS202', credits: 3, lecturer: 'Green Mandias', color: '#7C3AED' },
+  { name: 'Database Systems', code: 'CS301', credits: 3, lecturer: 'George Tangka', color: '#059669' },
+  { name: 'Computer Networks', code: 'CS303', credits: 3, lecturer: 'Raissa Camilla', color: '#DC2626' },
+  { name: 'Software Engineering', code: 'CS304', credits: 3, lecturer: 'Green Sandag', color: '#0891B2' },
+  { name: 'Calculus II', code: 'MA201', credits: 3, lecturer: 'George Tangka', color: '#D97706' },
+  { name: 'English for IT', code: 'EN201', credits: 2, lecturer: 'Raissa Camilla', color: '#6D28D9' },
 ];
+
 export default function CoursesScreen() {
+  const router = useRouter(); // Inisialisasi router
   const totalCredits = coursesData.reduce((sum, c) => sum + c.credits, 0);
 
   return (
@@ -31,14 +35,26 @@ export default function CoursesScreen() {
       </View>
       <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
         {coursesData.map((course, idx) => (
-          <CourseCard
-            key={idx}
-            name={course.name}
-            code={course.code}
-            credits={course.credits}
-            lecturer={course.lecturer}
-            color={course.color}
-          />
+          /* Bagian ini yang saya ubah: membungkus kartu dengan navigasi */
+          <TouchableOpacity 
+            key={idx} 
+            onPress={() => router.push({
+              pathname: '/course-detail',
+              params: { 
+                name: course.name, 
+                code: course.code, 
+                lecturer: course.lecturer 
+              }
+            })}
+          >
+            <CourseCard
+              name={course.name}
+              code={course.code}
+              credits={course.credits}
+              lecturer={course.lecturer}
+              color={course.color}
+            />
+          </TouchableOpacity>
         ))}
         <View style={{ height: 24 }} />
       </ScrollView>
